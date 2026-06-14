@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>موسوعة بوحلالة العلمية | بوابتك إلى المعرفة</title>
+
+  <!-- Google Fonts: Cairo -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#0a3a6b',
+              secondary: '#0ea5e9',
+              dark: '#071f3a'
+            }
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #0a3a6b; border-radius: 9999px; }
+    html.dark ::-webkit-scrollbar-track { background: #1e293b; }
+    html.dark ::-webkit-scrollbar-thumb { background: #0ea5e9; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <div class="flex min-h-screen">
+    
+    <!-- Sidebar / Menu -->
+    <aside class="fixed top-0 bottom-0 right-0 z-50 w-64 bg-brand-primary text-white flex flex-col shadow-2xl transition-transform duration-300 ease-in-out transform translate-x-full lg:translate-x-0" id="mobile-sidebar">
+      <div class="flex flex-col items-center justify-center p-6 border-b border-brand-dark/50 bg-brand-dark/20 relative w-full">
+        <div class="w-full text-right">
+          <h1 class="text-xl font-bold text-white mb-1 tracking-tight">موسوعة بوحلالة</h1>
+          <p class="text-xs text-brand-secondary/90">موسوعة بوحلالة العلمية</p>
+        </div>
+        <button class="absolute left-4 top-6 lg:hidden text-slate-300 hover:text-white bg-white/10 rounded-full p-1" onclick="toggleSidebar()">
+          <i class="w-5 h-5" data-lucide="x"></i>
+        </button>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+        <ul class="space-y-1.5 px-3">
+          <li class="mb-4">
+            <button class="w-full border-none flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-white bg-gradient-to-r from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-blue-400 shadow-lg cursor-pointer" onclick="toggleZarraWidget()">
+              <i class="w-5 h-5 animate-pulse" data-lucide="bot"></i>
+              <span class="font-bold text-base">المساعدة الذكية ZARRA</span>
+            </button>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 bg-brand-secondary/20 text-brand-secondary border-r-4 border-brand-secondary shadow-inner" href="#">
+              <i class="w-5 h-5" data-lucide="home"></i><span class="font-bold">الرئيسية</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6 cursor-pointer" onclick="toggleIslamiyatModal()">
+              <i class="w-5 h-5" data-lucide="book-open"></i><span class="font-medium">إسلاميات</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6 cursor-pointer" onclick="toggleHigherStudiesModal()">
+              <i class="w-5 h-5" data-lucide="graduation-cap"></i><span class="font-medium">الدراسات العليا</span>
+            </a>
+          </li>
+          <li><a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6" href="#"><i class="w-5 h-5" data-lucide="monitor"></i><span class="font-medium">المكتبة الرقمية</span></a></li>
+          <li><a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6" href="#"><i class="w-5 h-5" data-lucide="graduation-cap"></i><span class="font-medium">الجامعات</span></a></li>
+          <li><a class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-300 hover:bg-brand-primary/80 hover:text-white hover:pr-6" href="#"><i class="w-5 h-5" data-lucide="stethoscope"></i><span class="font-medium">تطبيقات الطب</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="p-5 bg-brand-dark flex flex-col items-center justify-center text-center border-t border-white/10">
+         <p class="text-xs text-slate-400 font-medium">طُورّت لمساعدة الطلاب © 2026</p>
+      </div>
+    </aside>
+
+    <!-- Overlay -->
+    <div class="fixed inset-0 bg-black/50 z-40 hidden backdrop-blur-sm lg:hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col w-full lg:mr-64 relative transition-all duration-300 ease-in-out">
+      
+      <!-- Header -->
+      <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between px-4 py-3 lg:px-8 max-w-7xl mx-auto">
+           
+           <div class="flex items-center gap-4 w-full md:w-auto">
+             <button class="p-2 lg:hidden text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" onclick="toggleSidebar()">
+               <i class="w-6 h-6" data-lucide="menu"></i>
+             </button>
+
+             <div class="relative w-full md:w-96 hidden md:block">
+                <form action="#" class="w-full" method="get">
+                   <input class="w-full bg-slate-100 dark:bg-slate-800/50 text-slate-900 dark:text-white border border-transparent dark:border-slate-700/50 rounded-full py-2.5 pr-12 pl-4 focus:ring-2 focus:ring-brand-secondary outline-none transition-all duration-300 shadow-inner" placeholder="ابحث في الموسوعة (مقالات، تخصصات...)" type="text"/>
+                   <i class="absolute right-4 top-2.5 text-slate-400 w-5 h-5" data-lucide="search"></i>
+                </form>
+             </div>
+           </div>
+           
+           <button class="p-2.5 text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-all duration-300 hover:rotate-12" onclick="toggleDarkMode()">
+             <i class="w-5 h-5 dark-icon hidden" data-lucide="sun"></i>
+             <i class="w-5 h-5 light-icon" data-lucide="moon"></i>
+           </button>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="flex-1 p-4 md:p-8 space-y-16 max-w-7xl mx-auto w-full">
+        
+        <!-- Welcome Dashboard -->
+        <div class="flex flex-col items-center justify-center text-center space-y-4 py-6">
+            <h1 class="text-2xl md:text-3xl font-extrabold text-brand-primary dark:text-brand-secondary mb-2 mt-4">
+                موسوعة بوحلالة العلمية <span class="text-slate-400 font-light mx-2">|</span> بوابتك إلى المعرفة
+            </h1>
+            <div class="w-20 h-20 bg-white dark:bg-slate-800 flex items-center justify-center rounded-full text-brand-primary dark:text-brand-secondary shadow-sm mb-4 border-4 border-slate-100 dark:border-slate-700">
+              <i class="w-10 h-10" data-lucide="home"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">الرئيسية</h2>
+            <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-lg leading-relaxed font-medium">
+              مرحباً بك في موسوعة بوحلالة العلمية، منصتك الشاملة للمصادر الأكاديمية والروابط الموثوقة لمختلف التخصصات.
+            </p>
+            
+            <div class="mt-8 bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm w-full max-w-3xl hover:border-brand-primary/30 dark:hover:border-brand-secondary/30 transition-all duration-300 hover:shadow-xl group">
+               <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors">اختر تخصصاً من القائمة الجانبية</h3>
+               <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">تصفح مجموعة واسعة من المصادر الأكاديمية والروابط الموثوقة المرتبة بدقة لتسهيل رحلتك التعليمية المتميزة.</p>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 p-8 lg:p-12 transition-colors duration-300 mb-12">
+          <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-secondary via-transparent to-transparent pointer-events-none"/>
+          <div class="relative flex flex-col-reverse lg:flex-row items-center gap-12 text-right">
+            <div class="w-full lg:w-1/2 space-y-6">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-secondary/10 border border-brand-secondary/20 text-brand-primary dark:text-brand-secondary text-sm font-semibold mb-2 shadow-sm">
+                <i class="w-4 h-4" data-lucide="book-open"></i> بوابتك إلى المعرفة
+              </div>
+              <h2 class="text-4xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.3]">
+                موسوعة <span class="text-brand-secondary">بوحلالة</span><br class="hidden lg:block"/> العلمية
+              </h2>
+              <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg">
+                منصة علمية عربية متخصصة توفر أهم المصادر، الأبحاث، والمقالات في الطب، الصيدلة، التكنولوجيا، والعلوم الحديثة في مكان واحد.
+              </p>
+              <div class="pt-4 flex flex-wrap gap-4">
+                 <a class="flex items-center gap-2 bg-brand-primary hover:bg-brand-primary/90 dark:bg-brand-secondary dark:hover:bg-brand-secondary/90 dark:text-slate-900 text-white px-8 py-3.5 rounded-xl font-bold transition-transform hover:-translate-y-1 shadow-lg" href="#main-content">ابدأ التعلم الآن <i class="w-4 h-4" data-lucide="arrow-left"></i></a>
+              </div>
+            </div>
+            <div class="w-full lg:w-1/2 flex justify-center lg:justify-end">
+              <div class="relative">
+                 <div class="absolute inset-0 bg-brand-secondary blur-[80px] opacity-20 rounded-full"/>
+                 <img alt="Science and knowledge" class="relative rounded-3xl shadow-2xl object-cover w-full max-w-[500px] h-[350px] lg:h-[400px] border-[6px] border-white dark:border-slate-700" src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=600&h=450"/>
+                 <a class="absolute -bottom-6 -right-6 lg:-left-6 lg:right-auto bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl flex items-center gap-4 border border-slate-100 dark:border-slate-700 hover:-translate-y-1 hover:shadow-2xl transition-all cursor-pointer max-w-xs" href="https://app.answerthis.io/" rel="noreferrer" target="_blank">
+                    <div class="bg-brand-secondary/20 p-3 rounded-xl text-brand-secondary shrink-0">
+                       <i class="w-6 h-6" data-lucide="monitor"></i>
+                    </div>
+                    <div>
+                       <p class="text-sm text-slate-700 dark:text-slate-300 font-bold leading-snug">كنز أكثر من 200 مليون ورقة بحثية علمية لأساتذة وللمعلمين والمعلمات وللطلاب الدراسات العليا</p>
+                    </div>
+                 </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Specialties -->
+        <section class="space-y-8 mb-16" id="main-content">
+          <div class="flex flex-col md:flex-row md:items-center gap-4 mb-8">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white relative inline-block">
+              التخصصات العلمية
+              <span class="absolute -bottom-2 right-0 w-1/2 h-1 bg-brand-secondary rounded-full"/>
+            </h3>
+            <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 hidden md:block"/>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- الطب -->
+            <a class="group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden" href="#">
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"/>
+              <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10">
+                <i class="w-7 h-7" data-lucide="stethoscope"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10">الطب</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10">مقالات وأبحاث طبية موثوقة لمختلف التخصصات السريرية.</p>
+              <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity"/>
+            </a>
+            
+            <!-- الصيدلة -->
+            <a class="group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden" href="#">
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"/>
+              <div class="w-14 h-14 bg-emerald-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10">
+                <i class="w-7 h-7" data-lucide="pill"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10">الصيدلة</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10">دليلك الشامل للأدوية والتركيبات الصيدلانية الحديثة.</p>
+              <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity"/>
+            </a>
+
+            <!-- التكنولوجيا -->
+            <a class="group relative bg-white dark:bg-slate-800 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden" href="#">
+              <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"/>
+              <div class="w-14 h-14 bg-indigo-500 rounded-2xl flex items-center justify-center text-white mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-md relative z-10">
+                <i class="w-7 h-7" data-lucide="monitor"></i>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-primary dark:group-hover:text-brand-secondary transition-colors relative z-10">التكنولوجيا</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed relative z-10">آخر التطورات التقنية وحلول الأنظمة الذكية والبرمجيات.</p>
+              <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-secondary to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity"/>
+            </a>
+          </div>
+        </section>
+
+        <!-- Static Articles Section (Replaced Blogger Loop) -->
+        <section class="space-y-8">
+          <div class="flex flex-col md:flex-row md:items-center gap-4 mb-8">
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white relative inline-block">
+              أحدث المقالات العلمية
+              <span class="absolute -bottom-2 right-0 w-1/3 h-1 bg-brand-secondary rounded-full"/>
+            </h3>
+            <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 hidden md:block"/>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- مثال لمقالة 1 -->
+            <article class="group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 flex flex-col">
+              <div class="relative h-56 overflow-hidden">
+                <div class="absolute inset-0 bg-brand-primary/20 group-hover:bg-transparent transition-colors z-10 mix-blend-multiply"/>
+                <img alt="Cover" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600"/>
+                <div class="absolute top-4 right-4 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur text-brand-primary dark:text-brand-secondary px-4 py-1.5 rounded-full text-xs font-bold shadow-lg">طب وصحة</div>
+              </div>
+              <div class="p-6 flex-1 flex flex-col bg-white dark:bg-slate-800 relative z-20 -mt-4 rounded-t-3xl border-t border-slate-100 dark:border-slate-700">
+                <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-brand-secondary transition-colors leading-snug">
+                  <a href="#">مستقبل الطب الرقمي والذكاء الاصطناعي</a>
+                </h4>
+                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1 mb-5">
+                  كيف يساهم الذكاء الاصطناعي في تحليل البيانات الطبية وتسريع وتيرة اكتشاف العلاجات الجديدة...
+                </p>
+                <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/50 pt-5 mt-auto">
+                  <div class="flex items-center gap-1.5">
+                    <i class="w-3.5 h-3.5 text-brand-secondary" data-lucide="calendar"></i>
+                    <span class="font-medium">14 يونيو 2026</span>
+                  </div>
+                  <a class="flex items-center gap-1.5 text-brand-primary dark:text-brand-secondary font-bold hover:gap-2.5 transition-all outline-none" href="#">
+                    اقرأ المزيد <i class="w-3.5 h-3.5 stroke-[2.5]" data-lucide="arrow-left"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        
+      </main>
+      
+      <!-- Footer -->
+      <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 mt-auto">
+        <div class="px-4 lg:px-8 mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-right">
+            <h2 class="text-2xl font-bold text-brand-primary dark:text-white mb-2 tracking-tight">موسوعة بوحلالة العلمية</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 w-full max-w-md">
+              منصة علمية عربية متخصصة في الطب، الصيدلة، التكنولوجيا، والعلوم الحديثة. بوابتك الدائمة نحو المعرفة الموثوقة.
+            </p>
+          </div>
+          <div class="flex flex-col items-center gap-3">
+            <div class="flex gap-4 mb-2">
+              <a class="text-slate-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors font-semibold text-sm" href="#">سياسة الخصوصية</a>
+              <a class="text-slate-400 hover:text-brand-primary dark:hover:text-brand-secondary transition-colors font-semibold text-sm" href="#">اتصل بنا</a>
+            </div>
+            <div class="text-center md:text-left text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-6 py-3 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm">
+              تم التصميم بواسطة <span class="text-brand-primary dark:text-brand-secondary font-black tracking-wide ml-1">BOUHLALA - M</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+      
+    </div>
+  </div>
+
+  <!-- JavaScript Functions for Sidebar, DarkMode, Modals -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Toggle Sidebar Mobile
+    function toggleSidebar() {
+      const sidebar = document.getElementById('mobile-sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Toggle Dark Mode
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const sunIcon = document.querySelector('.dark-icon');
+      const lightIcon = document.querySelector('.light-icon');
+      
+      html.classList.toggle('dark');
+      
+      if (html.classList.contains('dark')) {
+        sunIcon.classList.remove('hidden');
+        lightIcon.classList.add('hidden');
+        localStorage.setItem('theme', 'dark');
+      } else {
+        sunIcon.classList.add('hidden');
+        lightIcon.classList.remove('hidden');
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    // Load Saved Theme
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      document.querySelector('.dark-icon').classList.remove('hidden');
+      document.querySelector('.light-icon').classList.add('hidden');
+    }
+
+    // Dummy functions for Modals / Widgets
+    function toggleZarraWidget() { alert('تم تشغيل المساعد الذكي ZARRA'); }
+    function toggleIslamiyatModal() { alert('فتح نافذة إسلاميات'); }
+    function toggleHigherStudiesModal() { alert('فتح نافذة الدراسات العليا'); }
+  </script>
+</body>
+</html>
